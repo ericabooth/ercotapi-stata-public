@@ -48,9 +48,8 @@ program define ercotapi_shell, rclass
         while r(eof) == 0 {
             local nlines = `nlines' + 1
             * The receipt is kept whole, prefix and all. Slicing the prefix off
-            * here meant nesting compound quotes inside an inline expression,
-            * which silently returned an empty string and made every successful
-            * run look like it had fetched nothing.
+            * here would nest compound quotes inside an inline expression,
+            * which returns an empty string.
             if substr(`"`macval(line)'"', 1, 4) == "OK: " {
                 local ok 1
                 local receipt `"`macval(line)'"'
