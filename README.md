@@ -527,20 +527,14 @@ The rest stays in the repository and is not copied to your adopath:
 
 ## Changes
 
-- 1.0.2 (9 Nov 2026): an interpreter named in `python()` or
-  `global ercotapi_python` that does not run is now an error naming it; before,
-  the search fell through to `python3` without a word. A leading `~` in either
-  is expanded. `rate()`, `pagesize()` and `maxdocs()` below 1 stop with r(198)
-  before any request (`maxdocs(0)` used to mean the default). CSV imports use
-  `bindquote(strict)`, so a text field holding a line break stays in one row.
-  A network failure prints one line instead of a Python traceback, and a failed
-  request shows its error once. `setup, template` makes the `~/.ercotapi`
-  folder private (0700). Engine files fetched as a last resort are kept only
-  when their version matches the installed package.
-- 1.0.1 (9 Nov 2026): `saving("~/file.csv")` now writes to your home folder.
-  Before, the Python engine did not expand `~` and wrote into a literal `~`
-  folder under the working directory, so Stata then failed with r(601) or
-  silently loaded an older file of the same name from the home folder.
+- **1.0.2** (2026-11-09): an interpreter named in `python()` or
+  `global ercotapi_python` must run, and a message names it if it does not.
+  Both accept a leading `~`. `rate()`, `pagesize()`, and `maxdocs()` take
+  values of 1 or more. Text fields in the CSV may contain line breaks.
+  `setup, template` makes the `~/.ercotapi` folder private (0700). A downloaded
+  engine must have the same version as the package.
+- **1.0.1** (2026-11-09): `saving()` accepts a path that begins with `~`.
+- **1.0.0** (2026-09-20): first release.
 
 ---
 

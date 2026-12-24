@@ -25,21 +25,14 @@
 *!     shown in full.  Run -ercotapi setup, template- once and paste your three
 *!     values into the file it creates.
 *!
-*! CHANGES
-*!     1.0.2  2026-11-09  CSV imports use bindquote(strict), so a text field
-*!            holding a line break stays in one row.  rate(), pagesize() and
-*!            maxdocs() below 1 stop with r(198) before any request.  python()
-*!            or global ercotapi_python naming an interpreter that does not run
-*!            is an error, not a silent fall-through; a leading ~ in either is
-*!            expanded.  A network failure prints one line, not a traceback,
-*!            and a failed request shows its error once.  setup, template
-*!            makes the ~/.ercotapi folder private (0700).  Engine files
-*!            fetched as a last resort are kept only when their version
-*!            matches this one.
-*!     1.0.1  2026-11-09  saving() expands a leading ~ to the home folder and
-*!            makes a relative name absolute before Stata or Python touch it.
-*!            Python wrote a literal ./~/ folder before, so Stata then failed
-*!            with r(601) or loaded an older file sitting in the home folder.
+*
+* VERSIONS
+*     1.0.2  2026-11-09  named interpreter must run; leading ~ in python(); rate(),
+*            pagesize(), and maxdocs() take 1 or more; text fields may contain
+*            line breaks; setup, template makes ~/.ercotapi private (0700); a
+*            downloaded engine must match this version
+*     1.0.1  2026-11-09  saving() accepts a leading ~
+*     1.0.0  2026-09-20  first release
 
 program define ercotapi
     version 16.0

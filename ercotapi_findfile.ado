@@ -12,12 +12,9 @@
 *! as missing rather than used, since importing a stale client would be worse
 *! than reporting the engine as absent.
 *!
-*! v1.0.2: pass 3 keeps a downloaded engine only when it reports the same
-*!         version as this package, so an older ado never runs whatever
-*!         the main branch holds that day.
-*! v1.0.1: search PLUS/py/ and PERSONAL/py/ explicitly in pass 2.  Pass 1
-*!         already finds them there through -findfile-, but an installation
-*!         that has been moved or partially copied may not be on the adopath.
+*! Pass 2 searches PLUS/py/ and PERSONAL/py/ explicitly, for an installation
+*! that has been moved or partially copied.  Pass 3 keeps a downloaded engine
+*! only when it reports the same version as this package.
 *!
 *! Returns:
 *!     r(clipath)  full path to _ercotapi_cli.py

@@ -13,7 +13,7 @@
 *!
 *! An interpreter you name yourself, with python() or by setting the global,
 *! is used or refused: if it does not answer, this program stops with an
-*! error naming it rather than quietly falling through to python3 (v1.0.2).
+*! error that names it.
 *! A leading ~ in either is expanded from HOME (USERPROFILE on Windows),
 *! because the shell never sees it unquoted.
 *!
