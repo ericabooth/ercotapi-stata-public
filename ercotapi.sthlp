@@ -634,7 +634,7 @@ needed.
 {pstd}
 From GitHub:
 
-{p 8 12 2}{cmd:. net install ercotapi, from("https://raw.githubusercontent.com/ericabooth/ercotapi-stata-public/main/") replace force}{p_end}
+{p 8 12 2}{cmd:. net install ercotapi, from("https://raw.githubusercontent.com/ericabooth/ercotapi-stata-public/main/") replace}{p_end}
 {p 8 12 2}{cmd:. help ercotapi}{p_end}
 
 {pstd}

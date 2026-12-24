@@ -44,7 +44,7 @@ under your own registered account.
 ## Install
 
 ```stata
-net install ercotapi, from("https://raw.githubusercontent.com/ericabooth/ercotapi-stata-public/main/") replace force
+net install ercotapi, from("https://raw.githubusercontent.com/ericabooth/ercotapi-stata-public/main/") replace
 help ercotapi
 ```
 

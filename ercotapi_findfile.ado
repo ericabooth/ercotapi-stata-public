@@ -107,7 +107,7 @@ program define ercotapi_findfile, rclass
         }
         display as error "  ercotapi needs `cli' and `client' together in one folder."
         display as error "  Reinstalling puts them there, so start with:"
-        display as error `"    net install ercotapi, from("https://raw.githubusercontent.com/ericabooth/ercotapi-stata-public/main/") replace force"'
+        display as error `"    net install ercotapi, from("https://raw.githubusercontent.com/ericabooth/ercotapi-stata-public/main/") replace"'
         display as error "  If this machine cannot reach GitHub, either:"
         display as error `"    clone https://github.com/ericabooth/ercotapi-stata-public and run: adopath ++ "<clone folder>""'
         display as error `"    or mirror the files and set: global ercotapi_remote_base "<url or folder>/""'
