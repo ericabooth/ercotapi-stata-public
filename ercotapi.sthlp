@@ -226,8 +226,8 @@ when you want to confirm the Python side works before you have a key.
 {dlgtab:catalog}
 
 {phang}
-{opt clear} replaces the data in memory. Required, as it is for any command
-that loads a new dataset.
+{opt clear} replaces the data in memory. It is needed only when there are data
+in memory; without it, {cmd:ercotapi} then stops with error 4.
 
 {phang}
 {opt saving(filename)} also keeps the underlying CSV at {it:filename}. A
@@ -282,8 +282,8 @@ account, so lower it if you share an account with a colleague or another
 script. It must be 1 or more.
 
 {phang}
-{opt clear} replaces the data in memory. Required unless {opt noimport} is
-specified.
+{opt clear} replaces the data in memory. It is needed only when there are data
+in memory and {opt noimport} is not specified.
 
 {phang}
 {opt saving(filename)} keeps the CSV. {opt replace} allows it to overwrite.
@@ -361,8 +361,8 @@ indistinguishable from a day on which nothing was published.
 {pstd}
 {cmd:ercotapi archive} downloads the original files ERCOT posted, one per
 publication, typically going back seven years. It is slower, because each
-posting is a separate download, and the columns arrive as text with the
-capitalisation the posted file used.
+posting is a separate download, and the columns have the capitalisation the
+posted file used. Add {cmd:stringcols(_all)} to keep every column as text.
 
 {pstd}
 How far back each report goes is published, and the catalog reads it for you:
@@ -514,13 +514,16 @@ an example.
 {pstd}Find out what a report contains before querying it{p_end}
 {phang2}{cmd:. ercotapi describe np4-190-cd}{p_end}
 
-{pstd}A week of day-ahead prices at the Houston hub{p_end}
+{pstd}A week of day-ahead prices at the Houston hub. The live endpoint keeps about 31 days
+of this report, so ask for the past week{p_end}
+{phang2}{cmd:. local d1 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 8)}{p_end}
+{phang2}{cmd:. local d2 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 2)}{p_end}
 {phang2}{cmd:. ercotapi pull np4-190-cd, artifact(dam_stlmnt_pnt_prices) ///}{p_end}
-{phang2}{cmd:      field(deliveryDate) from(2026-09-13) to(2026-09-19) ///}{p_end}
+{phang2}{cmd:      field(deliveryDate) from(`d1') to(`d2') ///}{p_end}
 {phang2}{cmd:      param(settlementPoint=HB_HOUSTON) clear}{p_end}
 
 {pstd}The same series for 2022, which the live endpoint no longer holds{p_end}
-{phang2}{cmd:. ercotapi archive np4-190-cd, from(2022-06-30) to(2022-07-08) clear}{p_end}
+{phang2}{cmd:. ercotapi archive np4-190-cd, from(2022-06-30) to(2022-07-08) stringcols(_all) clear}{p_end}
 {phang2}{cmd:. keep if SettlementPoint == "HB_HOUSTON"}{p_end}
 {phang2}{cmd:. generate date  = date(DeliveryDate, "MDY")}{p_end}
 {phang2}{cmd:. generate price = real(SettlementPointPrice)}{p_end}
@@ -529,9 +532,12 @@ an example.
 {phang2}{cmd:. ercotapi archive np4-190-cd, list from(2022-01-01) to(2022-12-31) clear}{p_end}
 {phang2}{cmd:. count}{p_end}
 
-{pstd}Write a CSV without touching the data in memory{p_end}
+{pstd}Write a CSV without touching the data in memory. The live endpoint keeps about 31 days
+of this report, so ask for the past week{p_end}
+{phang2}{cmd:. local d1 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 8)}{p_end}
+{phang2}{cmd:. local d2 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 2)}{p_end}
 {phang2}{cmd:. ercotapi pull np4-190-cd, artifact(dam_stlmnt_pnt_prices) ///}{p_end}
-{phang2}{cmd:      field(deliveryDate) from(2026-09-01) to(2026-09-07) ///}{p_end}
+{phang2}{cmd:      field(deliveryDate) from(`d1') to(`d2') ///}{p_end}
 {phang2}{cmd:      saving("dam_prices.csv") replace noimport}{p_end}
 
 {pstd}See where a saved dataset came from{p_end}

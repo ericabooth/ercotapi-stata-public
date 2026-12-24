@@ -4,11 +4,14 @@
 [ERCOT Public API](https://apiexplorer.ercot.com/) directly into memory.
 Wholesale prices, load, generation by fuel, resource outages, and roughly a
 hundred other published reports become a dataset you can work with in one
-line:
+command:
 
 ```stata
+* the live endpoint keeps about 31 days of this report, so ask for the past week
+local d1 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 8)
+local d2 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 2)
 ercotapi pull np4-190-cd, artifact(dam_stlmnt_pnt_prices) ///
-    field(deliveryDate) from(2026-09-01) to(2026-09-07) ///
+    field(deliveryDate) from(`d1') to(`d2') ///
     param(settlementPoint=HB_HOUSTON) clear
 ```
 
@@ -45,7 +48,7 @@ net install ercotapi, from("https://raw.githubusercontent.com/ericabooth/ercotap
 help ercotapi
 ```
 
-That  command copies everything the package needs, the command and its
+That one command copies everything the package needs, the command and its
 helper ado files, the help file, and the Python engine, straight to your
 adopath. Stata files the `.py` files under `PLUS/py/` and the package looks for
 them there, so there is no manual `adopath` step. Run the same line again
@@ -73,9 +76,10 @@ ercotapi setup
 
 Reports which Python interpreter it found, where the engine files are,
 where it read your credentials from, and whether ERCOT accepted the sign-in.
-The key and password are shown as a length and last four characters, and the
-account only partly, so the report is safe to paste into a bug report. Run it
-once after installing and again any time something stops working.
+The key and password are shown as a length, with the last four characters only
+when there are 12 or more, and the account only partly, so the report is safe to
+paste into a bug report. Run it once after installing and again any time
+something stops working.
 
 ### Working from a clone instead
 
@@ -223,8 +227,11 @@ list emil_id artifact live_days archive_days if strpos(lower(name), "fuel mix")
 ercotapi describe np4-190-cd
 
 * get a week of Houston hub day-ahead prices
+* the live endpoint keeps about 31 days of this report, so ask for the past week
+local d1 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 8)
+local d2 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 2)
 ercotapi pull np4-190-cd, artifact(dam_stlmnt_pnt_prices) ///
-    field(deliveryDate) from(2026-09-01) to(2026-09-07) ///
+    field(deliveryDate) from(`d1') to(`d2') ///
     param(settlementPoint=HB_HOUSTON) clear
 
 list in 1/5
@@ -323,8 +330,11 @@ the data's own date column once it is in Stata.
 ### Day-ahead prices at a hub, last week
 
 ```stata
+* the live endpoint keeps about 31 days of this report, so ask for the past week
+local d1 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 8)
+local d2 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 2)
 ercotapi pull np4-190-cd, artifact(dam_stlmnt_pnt_prices) ///
-    field(deliveryDate) from(2026-09-13) to(2026-09-19) ///
+    field(deliveryDate) from(`d1') to(`d2') ///
     param(settlementPoint=HB_HOUSTON) clear
 
 generate double price = settlementPointPrice
@@ -336,7 +346,7 @@ collapse (mean) price, by(date)
 ### The same series for 2022, from the archive
 
 ```stata
-ercotapi archive np4-190-cd, from(2022-06-30) to(2022-07-08) clear
+ercotapi archive np4-190-cd, from(2022-06-30) to(2022-07-08) stringcols(_all) clear
 
 keep if SettlementPoint == "HB_HOUSTON"
 generate date  = date(DeliveryDate, "MDY")
@@ -344,12 +354,13 @@ generate price = real(SettlementPointPrice)
 format date %td
 ```
 
-Two things differ from the live pull and both come from the archive being the
-original posted file rather than a rendered query result. The column names are
-capitalised differently, and the values arrive as text, so you convert them
-yourself. Every row also carries `source_doc_id` and `source_post_datetime`, so
-a table assembled from hundreds of postings can still be traced back to the
-file each row came from.
+Two things differ from the live pull. The archive gives you the original posted
+file rather than a rendered query result, so the column names are capitalised
+differently. The example also adds `stringcols(_all)`, which keeps every column
+as text, and then converts the date and the price itself. Without that option,
+Stata picks each column's type when it reads the file. Every row also carries
+`source_doc_id` and `source_post_datetime`, so a table assembled from hundreds
+of postings can still be traced back to the file each row came from.
 
 ### Look before you download
 
@@ -371,8 +382,11 @@ it.
 ### Keep the CSV as well as the data
 
 ```stata
+* the live endpoint keeps about 31 days of this report, so ask for the past week
+local d1 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 8)
+local d2 : display %tdCCYY-NN-DD (date("`c(current_date)'", "DMY") - 2)
 ercotapi pull np4-190-cd, artifact(dam_stlmnt_pnt_prices) ///
-    field(deliveryDate) from(2026-09-01) to(2026-09-07) ///
+    field(deliveryDate) from(`d1') to(`d2') ///
     saving("dam_prices.csv") replace clear
 ```
 
@@ -397,7 +411,7 @@ char list _dta[]
 _dta:
   1.  ERCOT Public API, report np4-190-cd, table dam_stlmnt_pnt_prices,
       deliveryDate from 2026-09-19 to 2026-09-19; retrieved 20 Sep 2026 by
-      ercotapi 1.0.2
+      ercotapi 1.0.0
 ```
 
 Save the `.dta` and the note travels with it, which means a file found on a
@@ -417,6 +431,7 @@ from _ercotapi_client import ErcotSession, describe_report, build_range_params, 
 
 session = ErcotSession()                       # reads the same credentials
 info   = describe_report(session, "np4-190-cd", "dam_stlmnt_pnt_prices")
+# use dates from the past month; older ones come back empty
 params = build_range_params(info["fields"], "deliveryDate", "2026-09-01", "2026-09-07")
 rows   = query(session, "np4-190-cd", "dam_stlmnt_pnt_prices", params)
 ```
@@ -431,6 +446,7 @@ The command line the Stata side drives is also usable directly:
 ```bash
 python3 _ercotapi_cli.py catalog --out catalog.csv
 python3 _ercotapi_cli.py describe --emil np4-190-cd
+# use dates from the past month; older ones come back empty
 python3 _ercotapi_cli.py pull --emil np4-190-cd --artifact dam_stlmnt_pnt_prices \
     --field deliveryDate --from 2026-09-01 --to 2026-09-07 --out prices.csv
 ```
@@ -505,7 +521,7 @@ The rest stays in the repository and is not copied to your adopath:
 |---|---|
 | `ercotapi.pkg`, `stata.toc` | What `net install` reads to know which files to copy. |
 | `tests/` | Test scripts and how to run them. Clone the repository to run them. |
-| `LICENSE`, `README.md` | This file, and the licence. |
+| `LICENSE`, `README.md` | The licence, and this file. |
 
 ---
 
