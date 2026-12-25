@@ -411,7 +411,7 @@ char list _dta[]
 _dta:
   1.  ERCOT Public API, report np4-190-cd, table dam_stlmnt_pnt_prices,
       deliveryDate from 2026-09-19 to 2026-09-19; retrieved 20 Sep 2026 by
-      ercotapi 1.0.0
+      ercotapi 1.0.2
 ```
 
 Save the `.dta` and the note travels with it, which means a file found on a
@@ -459,7 +459,7 @@ python3 _ercotapi_cli.py pull --emil np4-190-cd --artifact dam_stlmnt_pnt_prices
 |---|---|---|
 | `no working Python 3 interpreter was found` | Python is missing, or it is installed somewhere Stata's shell does not look. | Install Python 3.8+, or set `global ercotapi_python "/full/path/to/python3"`. |
 | `the interpreter named in python() did not run`, or `global ercotapi_python names an interpreter that did not run` | The path you gave is not a working Python. A named interpreter is used or refused, never silently swapped for another. | Correct the path (a leading `~` is fine), or leave `python()` out and clear the global with `global ercotapi_python ""`. |
-| `could not reach ERCOT` | The machine is offline, or a proxy or firewall blocks `api.ercot.com` or `ercotb2c.b2clogin.com`. | Check the connection and any `HTTPS_PROXY` setting, then rerun. `ercotapi setup, offline` checks everything that does not need the network. |
+| `could not reach ERCOT` | The machine is offline, or a proxy or firewall blocks `api.ercot.com` or `ercotb2c.b2clogin.com`. | Check the connection and any `HTTPS_PROXY` setting, then rerun. `ercotapi setup, offline` checks Python and the engine files without the network; it does not check your credentials. |
 | `rate() must be a positive whole number` (or `pagesize()`, `maxdocs()`) | The option was 0 or negative. | Give 1 or more, or leave the option out for the default. |
 | `the Python engine files could not be found or downloaded` | The engine did not arrive with the install, or only half of it did. | Re-run the `net install` line at the top, or clone the repo and `adopath ++` it. |
 | `No ERCOT credentials found` | Neither the environment variables nor the credentials file is set. | Run `ercotapi setup, template` and fill in the file. |
@@ -477,7 +477,8 @@ receipt that came back.
 ### Stored results
 
 `ercotapi catalog`, `ercotapi pull` and `ercotapi archive` store `r(N)`, the
-number of rows loaded (0 if the query returned none). `ercotapi version` stores
+number of rows loaded, or written to the CSV with `noimport` (0 if the query
+returned none). `ercotapi version` stores
 `r(version)`. `ercotapi setup` stores `r(status)`: `ok`, `template`, `offline`
 or `failed`.
 

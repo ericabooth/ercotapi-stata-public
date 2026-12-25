@@ -418,8 +418,10 @@ though the field exists and is queryable. It goes through {opt field()}
 
 {pstd}
 Field names are case sensitive, so {cmd:deliverydate} fails where
-{cmd:deliveryDate} works. {cmd:ercotapi} catches that one before spending a
-request and lists the field names it did find.
+{cmd:deliveryDate} works. In {opt field()}, {cmd:ercotapi} catches that one
+before sending the query and lists the field names it did find. In
+{opt param()}, names are sent as you typed them, and ERCOT rejects a wrong one
+with HTTP 400.
 
 
 {marker remarks}{...}
@@ -492,7 +494,7 @@ an example.
 
 {synoptset 20 tabbed}{...}
 {p2col 5 20 24 2: Scalars}{p_end}
-{synopt:{cmd:r(N)}}number of rows loaded, or 0 if the query returned none{p_end}
+{synopt:{cmd:r(N)}}number of rows loaded, or written to the CSV with {opt noimport}; 0 if the query returned none{p_end}
 {p2colreset}{...}
 
 {pstd}
@@ -568,8 +570,8 @@ The path you gave is not a working Python. Correct it, or leave
 {bf:could not reach ERCOT}{break}
 The machine is offline, or a proxy or firewall blocks {cmd:api.ercot.com} or
 {cmd:ercotb2c.b2clogin.com}. Check the connection and any {cmd:HTTPS_PROXY}
-setting, then rerun. {cmd:ercotapi setup, offline} checks everything that does
-not need the network.
+setting, then rerun. {cmd:ercotapi setup, offline} checks Python and
+the engine files without the network; it does not check your credentials.
 
 {phang}
 {bf:the Python engine files could not be found or downloaded}{break}
