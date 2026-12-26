@@ -1,4 +1,4 @@
-*! ercotapi_python v1.0.2  2026-11-09
+*! ercotapi_python v1.0.3  2026-12-25
 *! Work out which Python interpreter to use, and prove it runs.
 *!
 *! ercotapi needs a Python 3 interpreter on the machine, but it does not need

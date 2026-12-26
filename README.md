@@ -411,7 +411,7 @@ char list _dta[]
 _dta:
   1.  ERCOT Public API, report np4-190-cd, table dam_stlmnt_pnt_prices,
       deliveryDate from 2026-09-19 to 2026-09-19; retrieved 20 Sep 2026 by
-      ercotapi 1.0.2
+      ercotapi 1.0.3
 ```
 
 Save the `.dta` and the note travels with it, which means a file found on a
@@ -528,6 +528,8 @@ The rest stays in the repository and is not copied to your adopath:
 
 ## Changes
 
+- **1.0.3** (2026-12-25): the example shown when `pull` gets no report id is a
+  command that runs as typed.
 - **1.0.2** (2026-11-09): an interpreter named in `python()` or
   `global ercotapi_python` must run, and a message names it if it does not.
   Both accept a leading `~`. `rate()`, `pagesize()`, and `maxdocs()` take
@@ -552,7 +554,7 @@ options you passed, and the message you got is enough to work from.
 If this package supports published work, please cite it:
 
 > Booth, E. A. (2026). *ercotapi: ERCOT Public API data in Stata* (version
-> 1.0.2) [Stata package]. https://github.com/ericabooth/ercotapi-stata-public
+> 1.0.3) [Stata package]. https://github.com/ericabooth/ercotapi-stata-public
 
 The data are ERCOT's and their terms govern their use. This package is an
 independent client and carries no endorsement from ERCOT.

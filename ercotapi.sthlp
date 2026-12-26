@@ -1,5 +1,5 @@
 {smcl}
-{* *! version 1.0.2  09nov2026}{...}
+{* *! version 1.0.3  25dec2026}{...}
 {viewerjumpto "Syntax" "ercotapi##syntax"}{...}
 {viewerjumpto "Description" "ercotapi##description"}{...}
 {viewerjumpto "Getting an ERCOT API key" "ercotapi##key"}{...}
@@ -679,7 +679,7 @@ options you passed, and the message you got is enough to work from.
 
 {pstd}
 If this package supports published work, please cite it as: Booth, E. A.
-(2026). {it:ercotapi: ERCOT Public API data in Stata} (version 1.0.2) [Stata
+(2026). {it:ercotapi: ERCOT Public API data in Stata} (version 1.0.3) [Stata
 package]. {browse "https://github.com/ericabooth/ercotapi-stata-public"}
 
 

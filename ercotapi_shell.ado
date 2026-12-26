@@ -1,4 +1,4 @@
-*! ercotapi_shell v1.0.2  2026-11-09
+*! ercotapi_shell v1.0.3  2026-12-25
 *! Run one _ercotapi_cli.py subcommand and read back its result.
 *!
 *! Stata's -shell- hands a command to the operating system and does not report

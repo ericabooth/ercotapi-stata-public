@@ -1,4 +1,4 @@
-*! ercotapi v1.0.2  2026-11-09
+*! ercotapi v1.0.3  2026-12-25
 *! Pull Texas grid data from the ERCOT Public API straight into Stata.
 *!
 *! Eric A. Booth, Sr Researcher, Texas 2036.  MIT licensed.  See ercotapi.sthlp
@@ -27,6 +27,7 @@
 *!
 *
 * VERSIONS
+*     1.0.3  2026-12-25  the example shown when pull gets no report id runs as typed
 *     1.0.2  2026-11-09  named interpreter must run; leading ~ in python(); rate(),
 *            pagesize(), and maxdocs() take 1 or more; text fields may contain
 *            line breaks; setup, template makes ~/.ercotapi private (0700); a
@@ -76,7 +77,7 @@ end
 program define ercotapi_version, rclass
     version 16.0
     syntax [, *]
-    display as text "ercotapi version 1.0.2 (2026-11-09)"
+    display as text "ercotapi version 1.0.3 (2026-12-25)"
     capture ercotapi_findfile, quietly
     if !_rc display as text "  Python engine: " as result "`r(dir)'"
     capture ercotapi_python
@@ -85,7 +86,7 @@ program define ercotapi_version, rclass
         local pyshow : subinstr local pyv `"""' "", all
         display as text "  Python:        " as result `"`pyshow'"' as text "  (`r(pyver)')"
     }
-    return local version "1.0.2"
+    return local version "1.0.3"
 end
 
 
@@ -316,7 +317,7 @@ program define ercotapi_archive, rclass
         capture label variable doc_id        "Archive document id"
         capture label variable friendly_name "ERCOT's name for the posted file"
         capture label variable post_datetime "When ERCOT published it"
-        notes _dta: ERCOT archive listing for `emil'; retrieved `c(current_date)' by ercotapi 1.0.2
+        notes _dta: ERCOT archive listing for `emil'; retrieved `c(current_date)' by ercotapi 1.0.3
         display as text "ercotapi archive: listed " as result "`=_N'" as text " postings."
         display as text "  post_datetime is when ERCOT published each file. Sort on it to see how"
         display as text "  far back the archive goes, then download a window with from() and to()."
@@ -333,7 +334,7 @@ program define ercotapi_archive, rclass
     else {
         capture label variable source_doc_id        "Archive document this row came from"
         capture label variable source_post_datetime "When ERCOT published that document"
-        notes _dta: ERCOT archive for `emil', posted `from' to `to'; retrieved `c(current_date)' by ercotapi 1.0.2
+        notes _dta: ERCOT archive for `emil', posted `from' to `to'; retrieved `c(current_date)' by ercotapi 1.0.3
         display as text "ercotapi archive: loaded " as result "`=_N'" as text " rows, " ///
             as result "`=c(k)'" as text " variables."
         display as text "  Column names are ERCOT's own, kept as the posted file had them."
@@ -433,7 +434,7 @@ program define ercotapi_pull, rclass
     local emil = trim(`"`emil'"')
     if `"`emil'"' == "" | substr(`"`emil'"', 1, 1) == "," {
         display as error "ercotapi pull requires a report id, for example:"
-        display as error `"    ercotapi pull np4-190-cd, artifact(dam_hourly_lmp) clear"'
+        display as error `"    ercotapi pull np4-190-cd, artifact(dam_stlmnt_pnt_prices) clear"'
         exit 198
     }
     syntax , ARTIFACT(string) [ FIELD(string) FROM(string) TO(string)      ///
@@ -521,7 +522,7 @@ program define ercotapi_pull, rclass
     char _dta[ercotapi_pulled]   "`c(current_date)' `c(current_time)'"
     local prov "ERCOT Public API, report `emil', table `artifact'"
     if `"`field'"' != "" local prov `"`prov', `field' from `from' to `to'"'
-    notes _dta: `prov'; retrieved `c(current_date)' by ercotapi 1.0.2
+    notes _dta: `prov'; retrieved `c(current_date)' by ercotapi 1.0.3
 
     display as text "ercotapi pull: loaded " as result "`=_N'" as text " rows, " ///
         as result "`=c(k)'" as text " variables."

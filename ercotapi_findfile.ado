@@ -1,4 +1,4 @@
-*! ercotapi_findfile v1.0.2  2026-11-09
+*! ercotapi_findfile v1.0.3  2026-12-25
 *! Locate the two Python helper files that ercotapi drives.
 *!
 *! Stata 16 and later file a package's .py files under sysdir PLUS/py/, and
@@ -27,7 +27,7 @@ program define ercotapi_findfile, rclass
     local client "_ercotapi_client.py"
     * the engine version this ado belongs with (kept in step with ercotapi.ado
     * and __version__ in _ercotapi_client.py; tests/test_ercotapi.do checks it)
-    local want   "1.0.2"
+    local want   "1.0.3"
 
     * ---- pass 1: the adopath, which is where net install puts them ---------
     local dir ""
