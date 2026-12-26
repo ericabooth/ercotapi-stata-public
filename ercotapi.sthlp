@@ -90,8 +90,8 @@ The package handles three things that are awkward to do by hand. ERCOT
 authenticates every request with two separate credentials, an OAuth bearer
 token and a subscription key sent as an HTTP header, and Stata cannot set
 custom headers. Date filters are rejected unless sent as a pair whose shape
-the error message never names. Reports keep only a few weeks of history on the
-endpoint you would naturally query, and a request for anything older returns an
+the error message never names. Each report keeps a limited history on the
+endpoint you would naturally query, from about a week to a year, and a request for anything older returns an
 empty table with no error at all.
 
 {pstd}
@@ -427,7 +427,7 @@ with HTTP 400.
 {marker remarks}{...}
 {title:Remarks}
 
-{dlgtab:Pagination is verified, not assumed}
+{dlgtab:How ercotapi checks that every page arrived}
 
 {pstd}
 Every ERCOT response carries a count of how many rows the query matched in
@@ -465,8 +465,8 @@ consider running it once with {opt saving()} rather than repeating it. Raise
 {pstd}
 Every successful {cmd:pull} and {cmd:archive} writes a dataset note and a set of
 characteristics recording the report, the table, the filter, and the date it was
-retrieved. Save the {cmd:.dta} and the record travels with it, so a file found
-on a shared drive a year later can still say what it is. See {help notes} and
+retrieved. Stata saves the note and characteristics in the {cmd:.dta} file, so a
+person who opens the file a year later can see where the data came from. See {help notes} and
 {help char}.
 
 {dlgtab:Variable names}

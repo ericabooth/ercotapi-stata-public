@@ -9,8 +9,9 @@ d It handles three things that are awkward to do by hand.  ERCOT
 d authenticates every request with two separate credentials, an OAuth bearer
 d token and a subscription key sent as an HTTP header, and Stata cannot set
 d custom headers.  Date filters are rejected unless sent as a From/To pair
-d whose shape the error message never names.  Reports keep only a few weeks
-d of history on the endpoint you would naturally query, and a request for
+d whose shape the error message never names.  Each report keeps a limited
+d history on the endpoint you would naturally query, from about a week to a
+d year, and a request for
 d anything older comes back empty with no error at all.
 d
 d Subcommands:
@@ -40,7 +41,7 @@ d
 d Author: Eric A. Booth, Sr Researcher, Texas 2036
 d Support: eric.a.booth@gmail.com
 d
-d Distribution-Date: 20261225
+d Distribution-Date: 20261226
 d
 f ercotapi.ado
 f ercotapi_findfile.ado

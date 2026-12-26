@@ -18,8 +18,9 @@ ercotapi pull np4-190-cd, artifact(dam_stlmnt_pnt_prices) ///
 We wrote it because getting data out of the ERCOT API is harder than the
 documentation suggests, and most of the difficulty is undocumented. The
 authentication takes two separate credentials. Date filters are rejected
-unless you send them in a shape the error message never names. Reports keep
-only a few weeks of history on the endpoint you would naturally query, and a
+unless you send them in a shape the error message never names. Each report
+keeps a limited history on the endpoint you would naturally query, from about a
+week to a year, and a
 request for anything older comes back empty with no error at all. 
 
 `ercotapi` is not affiliated with or endorsed by ERCOT. It reads a public API
@@ -32,7 +33,7 @@ under your own registered account.
 - [Storing your credentials](#storing-your-credentials)
 - [Your first pull](#your-first-pull)
 - [The commands](#the-commands)
-- [Two traps worth knowing about](#two-traps-worth-knowing-about)
+- [Two problems with dates and empty results](#two-problems-with-dates-and-empty-results)
 - [Worked examples](#worked-examples)
 - [Using the Python module on its own](#using-the-python-module-on-its-own)
 - [When something goes wrong](#when-something-goes-wrong)
@@ -54,9 +55,9 @@ adopath. Stata files the `.py` files under `PLUS/py/` and the package looks for
 them there, so there is no manual `adopath` step. Run the same line again
 whenever you want to update.
 
-Requires Stata 16.0 or newer, and Python 3.8 or newer on the machine. Nothing
-to pip install, ever: the engine uses the Python standard library only, and
-Stata's own Python integration does not have to be configured.
+Requires Stata 16.0 or newer, and Python 3.8 or newer on the machine. The engine
+uses only the Python standard library, so you do not need to install Python
+packages, and Stata's own Python integration does not have to be configured.
 
 You also need a free ERCOT Public API account, which the next section walks
 through.
@@ -259,7 +260,7 @@ Full option lists, with examples, are in the help file: `help ercotapi`.
 
 ---
 
-## Two traps worth knowing about
+## Two problems with dates and empty results
 
 ### 1. A date field that accepts ranges will reject a single value
 
@@ -317,7 +318,6 @@ far back `ercotapi archive` can reach, and it is usually 2,555 days, or seven
 years. So a question about last week goes to `pull`, and a question about 2022
 goes to `archive`.
 
-One detail about the archive catches people out, so it is worth stating plainly.
 The archive filters on the date ERCOT **published** a file, not the date of the
 data inside it. A day-ahead price report published on 1 March carries delivery
 date 2 March. Ask for a window a day or two wider than you need, then filter on
@@ -411,11 +411,11 @@ char list _dta[]
 _dta:
   1.  ERCOT Public API, report np4-190-cd, table dam_stlmnt_pnt_prices,
       deliveryDate from 2026-09-19 to 2026-09-19; retrieved 20 Sep 2026 by
-      ercotapi 1.0.3
+      ercotapi 1.0.0
 ```
 
-Save the `.dta` and the note travels with it, which means a file found on a
-shared drive a year later can still say what it is.
+Stata saves the note in the `.dta` file, so a person who opens the file a year
+later can see where the data came from.
 
 ---
 
